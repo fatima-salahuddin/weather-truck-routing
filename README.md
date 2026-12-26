@@ -29,6 +29,7 @@ Tests: `python manage.py test` in `backend`, and `npm test` in `frontend`.
 ### Hosting
 
 The `Dockerfile` builds the frontend and serves everything from one container, on `$PORT`.
+`render.yaml` sets it up on Render's free plan. A free service sleeps when idle, so the first visit can take about a minute.
 
 | Variable | Purpose |
 | --- | --- |
