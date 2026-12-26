@@ -2,6 +2,8 @@
 
 A React and Django app that compares three truck routes by the weather the truck will meet on each one, then recommends one.
 
+**Live app:** https://weather-truck-routing-mu.vercel.app
+
 Enter an origin, destination, departure time and load weight. The app finds three routes, works out when the truck reaches each checkpoint, reads the forecast for that place and hour, applies the wind, rain, snow and load rules, and ranks the routes. A 48-hour slider plays the forecast along the corridor.
 
 ## Run it
