@@ -11,6 +11,8 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 # Nothing is signed with this key, so a per-process random value is a safe default.
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or get_random_secret_key()
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+if os.environ.get("VERCEL"):  # set by Vercel on every deployment
+    ALLOWED_HOSTS.append(".vercel.app")
 
 INSTALLED_APPS = ["rest_framework", "trips"]
 MIDDLEWARE = [

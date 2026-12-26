@@ -28,12 +28,13 @@ Tests: `python manage.py test` in `backend`, and `npm test` in `frontend`.
 
 ### Hosting
 
-The `Dockerfile` builds the frontend and serves everything from one container, on `$PORT`.
-`render.yaml` sets it up on Render's free plan. A free service sleeps when idle, so the first visit can take about a minute.
+On Vercel, import the repository. `vercel.json` builds the frontend and runs Django under `/api`, and no settings are needed.
+
+Anywhere else, use Docker: the `Dockerfile` builds the frontend and serves everything from one container, on `$PORT`.
 
 | Variable | Purpose |
 | --- | --- |
-| `DJANGO_ALLOWED_HOSTS` | Required. Your domain, for example `my-app.up.railway.app`. Separate several with commas. |
+| `DJANGO_ALLOWED_HOSTS` | Required outside Vercel. Your domain, for example `my-app.up.railway.app`. Separate several with commas. |
 | `OPEN_METEO_API_KEY` | Optional. Raises the weather request limit. |
 
 ## How it works
