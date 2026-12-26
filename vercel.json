@@ -1,7 +1,17 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "frontend": { "root": "frontend/", "framework": "vite" },
-    "backend": { "root": "backend/", "framework": "django" }
+    "backend": {
+      "root": "backend/",
+      "framework": "django",
+      "routes": [
+        {
+          "src": "/api/(.*)",
+          "transforms": [{ "type": "request.path", "op": "set", "args": "/api/$1" }]
+        }
+      ]
+    }
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": { "service": "backend" } },
