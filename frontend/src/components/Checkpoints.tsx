@@ -11,7 +11,10 @@ interface Props {
 
 export const Checkpoints = memo(function Checkpoints({ route, activeStop, onSelect }: Props) {
   const activeRow = useRef<HTMLTableRowElement>(null);
-  useEffect(() => activeRow.current?.scrollIntoView({ block: "nearest" }), [activeStop]);
+  // Braces matter: newer Chrome returns a promise here, and React would treat it as a clean-up function.
+  useEffect(() => {
+    activeRow.current?.scrollIntoView({ block: "nearest" });
+  }, [activeStop]);
 
   return (
     <section className="stops-list" aria-labelledby="checkpoints-title">
